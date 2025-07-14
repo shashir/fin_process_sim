@@ -21,7 +21,8 @@ class Portfolio:
                 if monthly_withdrawal > 0:
                     portfolio_values[i, t] -= monthly_withdrawal
                 elif withdrawal_rate > 0:
-                    portfolio_values[i, t] -= (portfolio_values[i, t] * withdrawal_rate) / 12
+                    monthly_withdrawal_amount = (initial_investment * withdrawal_rate) / 12
+                    portfolio_values[i, t] -= monthly_withdrawal_amount
 
                 if portfolio_values[i, t] < 0:
                     portfolio_values[i, t] = 0

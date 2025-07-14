@@ -45,20 +45,23 @@ def index():
         img = io.BytesIO()
         plt.figure(figsize=(10, 6))
 
+        years = np.arange(portfolio_values.shape[1]) / 12
+
         # Plot individual simulations
         for i in range(portfolio_values.shape[0]):
-            plt.plot(portfolio_values[i, :], color='grey', alpha=0.1)
+            plt.plot(years, portfolio_values[i, :], color='grey', alpha=0.1)
 
         # Plot percentiles
-        plt.plot(percentiles[50], color='blue', label='50th Percentile')
-        plt.fill_between(range(len(percentiles[50])), percentiles[25], percentiles[75], color='blue', alpha=0.2, label='25th-75th Percentile')
-        plt.fill_between(range(len(percentiles[50])), percentiles[5], percentiles[95], color='blue', alpha=0.1, label='5th-95th Percentile')
+        plt.plot(years, percentiles[50], color='blue', label='50th Percentile')
+        plt.fill_between(years, percentiles[25], percentiles[75], color='blue', alpha=0.2, label='25th-75th Percentile')
+        plt.fill_between(years, percentiles[5], percentiles[95], color='blue', alpha=0.1, label='5th-95th Percentile')
 
         plt.title('Portfolio Simulation')
-        plt.xlabel('Months')
+        plt.xlabel('Years')
         plt.ylabel('Portfolio Value')
         plt.legend()
         plt.grid(True)
+        plt.ylim(0, percentiles[95][-1] * 1.1)
         plt.savefig(img, format='png')
         img.seek(0)
         plot_url = base64.b64encode(img.getvalue()).decode()
