@@ -6,5 +6,5 @@ class Fund:
         self.growth_rate = growth_rate
         self.volatility = volatility
 
-    def get_daily_return(self):
-        return np.random.normal(self.growth_rate / 365, self.volatility / np.sqrt(365))
+    def get_monthly_return(self):
+        return np.random.normal(self.growth_rate / 12, self.volatility / np.sqrt(12))
